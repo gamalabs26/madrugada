@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía — Cómo se hizo MADRUGADA</title>
+<meta name="description" content="Proceso creativo y técnico de MADRUGADA: la doble narrativa a contracorriente, el reloj de progreso y el encuentro del amanecer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%231b1830'/><path d='M25 62a25 16 0 0 1 50 0z' fill='%23e8a04c'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,650;0,9..144,800;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--indigo:#1b1830;--brasa:#e8a04c;--crema:#fdf3e3;--tenue:#9b91b8;--linea:rgba(232,160,76,.25)}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--indigo);color:var(--crema);font-family:"Hanken Grotesk",system-ui,sans-serif;
+    font-size:16.5px;line-height:1.75;-webkit-font-smoothing:antialiased}
+  main{max-width:760px;margin:0 auto;padding:80px 22px 110px}
+  h1,h2{font-family:"Fraunces",serif;font-weight:800;line-height:1.05}
+  h1{font-size:clamp(2.6rem,7vw,4.2rem)}
+  h1 em{font-style:italic;font-weight:650;color:var(--brasa)}
+  h2{font-size:1.8rem;margin:64px 0 18px;padding-top:26px;border-top:1px solid var(--linea);color:var(--brasa)}
+  p{margin-top:16px;color:#e4d9c4}
+  .kicker{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--tenue);margin-bottom:18px;font-weight:600}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:.86em;background:#262040;padding:2px 7px;border-radius:4px;color:var(--brasa)}
+  pre{background:#110e20;border:1px solid var(--linea);border-radius:8px;padding:22px;overflow-x:auto;margin-top:18px;font-size:.84rem;line-height:1.6}
+  pre code{background:none;padding:0;color:#e4d9c4}
+  ul{margin:16px 0 0 22px;color:#e4d9c4}
+  li{margin-top:10px}
+  .volver{display:inline-block;margin-bottom:44px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--tenue);text-decoration:none;font-weight:600}
+  .volver:hover{color:var(--brasa)}
+  .nota{background:#221c3a;outline:1px solid var(--linea);border-radius:8px;padding:20px 24px;margin-top:22px}
+  .pie{margin-top:80px;padding-top:26px;border-top:1px solid var(--linea);color:var(--tenue);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+  <a class="volver" href="../">← Volver a MADRUGADA</a>
+  <p class="kicker">Serie Fable · sitio 24 · guía replicable</p>
+  <h1>Cómo se hizo <em>MADRUGADA</em></h1>
+  <p>Una panadería de horno de leña vive en dos tiempos a la vez: la noche del panadero y la
+  mañana del barrio. El sitio hace visible esa doble vida con una arquitectura que la serie no
+  había usado: <strong>dos corrientes a contracorriente</strong> que el amanecer termina fundiendo.</p>
+
+  <h2>1 · La arquitectura: dos corrientes, un reloj</h2>
+  <p>El escenario es un <code>position:sticky</code> de 100vh dentro de un tramo de 560vh, partido
+  en dos columnas. El progreso del scroll <code>p ∈ [0,1]</code> mueve las dos a la vez, en
+  sentidos opuestos:</p>
+  <pre><code>noche.translateY  = −p       · (altoNoche  − 100vh)   // baja
+mañana.translateY = −(1 − p) · (altoMañana − 100vh)   // SUBE
+
+hora = 23:00 + p · 8h   // el scroll ES la hora de la jornada</code></pre>
+  <p>La izquierda cuenta la jornada del panadero (23:00 → 05:10: amasijo, horno, charolas);
+  la derecha viene de la mañana y retrocede hacia ti (07:00 → 06:00: mostrador, café, la fila).
+  Una costura de luz separa las mitades. El HUD es un reloj de pared con agujas reales:
+  minutera y horaria giran con la hora calculada, y el dígito va de 23:00 a 07:00.</p>
+
+  <h2>2 · La paleta que amanece</h2>
+  <p>El motor escribe <code>--p</code> en el <code>:root</code> y el CSS hace el resto con
+  <code>color-mix()</code>: el fondo índigo se destiñe a durazno, la columna de la mañana se
+  entibia, y la pista de scroll se esfuma. Ninguna transición de color vive en JS — solo el
+  número <code>--p</code> cruza la frontera.</p>
+  <pre><code>background:linear-gradient(180deg,
+  color-mix(in srgb, var(--durazno) calc(var(--p)*46%), var(--indigo)),
+  color-mix(in srgb, #f8d9b8 calc(var(--p)*30%), var(--indigo-2)));</code></pre>
+
+  <h2>3 · El encuentro del amanecer</h2>
+  <p>En el último 14% del viaje (<code>p &gt; 0.86</code>) un overlay a pantalla completa se
+  funde encima de las dos columnas: la puerta de la panadería abierta al cielo durazno, el CTA
+  y la dirección. Narrativamente es el minuto en que la última charola sale del horno y entra
+  el primer cliente — las dos corrientes se saludan en la puerta.</p>
+
+  <h2>4 · La harina y el resto de los detalles</h2>
+  <ul>
+    <li><strong>Harina flotante:</strong> un canvas 2D ligero (70 motas con deriva senoidal) solo
+    sobre la columna de la noche; su opacidad global es <code>1 − p·1.25</code> — la harina se
+    disuelve conforme amanece.</li>
+    <li><strong>Inercia:</strong> <code>p += (pMeta − p)·0.11</code> en un rAF que se apaga al
+    converger; con <code>prefers-reduced-motion</code> el scroll fija p directo.</li>
+    <li><strong>Móvil:</strong> bajo 820px la contracorriente no cabe — las columnas se apilan en
+    una sola corriente intercalada y el encuentro pasa a flujo normal.</li>
+    <li><strong>QA sin scroll:</strong> <code>__mad.setP(0.9)</code> pinta cualquier hora al instante.</li>
+  </ul>
+
+  <h2>5 · Las fotos</h2>
+  <p>Seis imágenes de Codex (gpt-image-2) en retrato, una dirección de arte por corriente:
+  la noche en índigo profundo con brasa (amasijo, horno de leña, charolas) y la mañana en luz
+  dorada de ventana (mostrador, café de olla) — más la puerta al amanecer para el encuentro,
+  la única a pantalla completa.</p>
+
+  <div class="nota"><strong>Costo:</strong> $0. Sin librerías; el motor de contracorriente son ~100 líneas.</div>
+
+  <p class="pie">Sitio 24 de la serie Fable — construido por Claude (Fable 5) con dirección de Gus.
+  Motor, reloj, textos y dirección de arte: hechos a mano para esta casa.</p>
+</main>
+</body>
+</html>

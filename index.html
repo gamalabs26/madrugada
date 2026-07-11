@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MADRUGADA — Panadería de horno de leña · La noche baja, la mañana sube</title>
+<meta name="description" content="Panadería de barrio con horno de leña desde 1971. Mientras la ciudad duerme, la masa despierta: acompaña la jornada de las 11 de la noche a las 7 de la mañana.">
+<meta property="og:title" content="MADRUGADA — Panadería de horno de leña">
+<meta property="og:description" content="Dos corrientes: la noche baja con el scroll, la mañana sube a contracorriente. Se encuentran al amanecer, cuando sale el pan.">
+<meta property="og:image" content="assets/og.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%231b1830'/><path d='M25 62a25 16 0 0 1 50 0z' fill='%23e8a04c'/><path d='M35 55q5-8 15-8t15 8' stroke='%23fdf3e3' stroke-width='3' fill='none'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;0,9..144,800;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<a class="marca" href="#">MADRUGADA<em>horno de leña · 1971</em></a>
+
+<!-- HUD: reloj de pared de la panadería -->
+<div class="hud" aria-hidden="true">
+  <div class="reloj">
+    <span id="aguja-hora"></span><span id="aguja-min"></span><i></i>
+  </div>
+  <p id="hud-hora">23:00</p>
+</div>
+
+<p class="pista" aria-hidden="true">La noche baja · la mañana sube ↓</p>
+
+<!-- ====== EL TRAMO: dos corrientes a contracorriente ====== -->
+<div id="tramo">
+  <div class="escenario">
+
+    <!-- corriente de la NOCHE (baja) -->
+    <div class="columna" id="col-noche">
+      <section class="panel texto">
+        <p class="folio">23:00 · La noche</p>
+        <h1>Mientras<br>duermes,<br><em>la masa<br>despierta</em></h1>
+        <p class="lectura">Esta columna baja contigo: es la jornada del panadero.
+        La de al lado sube: es la mañana que viene en camino. Se van a encontrar.</p>
+      </section>
+      <figure class="panel foto">
+        <img src="assets/amasado.jpg" alt="Manos de panadero amasando sobre mesa enharinada de madrugada" decoding="async">
+        <figcaption>01:20 · El amasijo — harina, agua, sal y pulso</figcaption>
+      </figure>
+      <section class="panel texto">
+        <p class="folio">03:00 · El horno</p>
+        <h2>Cuatrocientos<br>grados de <em>leña<br>de encino</em></h2>
+        <p class="lectura">El horno se enciende a las doce y no está listo antes de las tres.
+        No tiene termómetro: don Chuy le mide el genio aventando un puño de harina —
+        si dora en seis segundos, entra la primera charola.</p>
+      </section>
+      <figure class="panel foto">
+        <img src="assets/horno.jpg" alt="Boca del horno de leña con llamas y pan entrando en pala" decoding="async">
+        <figcaption>03:40 · La primera hornada entra en pala de madera</figcaption>
+      </figure>
+      <figure class="panel foto">
+        <img src="assets/charolas.jpg" alt="Charolas de conchas recién hechas en la cocina nocturna" decoding="async">
+        <figcaption>05:10 · Conchas, campechanas, cuernos — 900 piezas por noche</figcaption>
+      </figure>
+    </div>
+
+    <!-- corriente de la MAÑANA (sube) -->
+    <div class="columna manana" id="col-manana">
+      <section class="panel texto">
+        <p class="folio">07:00 · La mañana</p>
+        <h2>El barrio<br>despierta <em>oliendo<br>a pan</em></h2>
+        <p class="lectura">Las charolas del mostrador se venden en dos horas. Lo que ves
+        aquí arriba existe porque alguien no durmió allá abajo.</p>
+      </section>
+      <figure class="panel foto">
+        <img src="assets/cafe.jpg" alt="Café de olla humeante en taza de barro con luz de ventana" decoding="async">
+        <figcaption>06:50 · Café de olla para los primeros de la fila</figcaption>
+      </figure>
+      <figure class="panel foto">
+        <img src="assets/mostrador.jpg" alt="Mostrador de la panadería con canastas de pan dulce a la luz dorada" decoding="async">
+        <figcaption>06:30 · El mostrador se llena antes de abrir la puerta</figcaption>
+      </figure>
+      <section class="panel texto">
+        <p class="folio">06:00 · La fila</p>
+        <h2>Ya hay gente<br><em>esperando</em></h2>
+        <p class="lectura">Doña Mari llega primero, desde 1988. Dice que el pan de las seis
+        sabe distinto al de las ocho. Tiene razón: son dos hornadas diferentes.</p>
+      </section>
+    </div>
+
+    <!-- canvas de harina sobre la noche -->
+    <canvas id="harina" aria-hidden="true"></canvas>
+
+    <!-- EL ENCUENTRO: el amanecer funde las dos corrientes -->
+    <div id="encuentro" aria-hidden="false">
+    <img src="assets/amanecer.jpg" alt="Puerta de la panadería abierta al amanecer con luz durazno" decoding="async">
+    <div class="encuentro-int">
+      <p class="folio">06:58 · El encuentro</p>
+      <h2>La noche y la mañana<br>se saludan <em>en la puerta</em></h2>
+      <p class="lectura">La última charola sale del horno cuando entra el primer cliente.
+      Ese minuto — el pan quemándose los dedos, el cielo durazno — es la razón
+      de todo lo demás.</p>
+      <a class="boton" href="#">Aparta tu hornada</a>
+      <p class="dir">Callejón del Trigo 3 · Barrio de San Bruno · todos los días desde las 6:00</p>
+    </div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="colofon">
+  <p>MADRUGADA · Panadería de horno de leña desde 1971 · Un sitio de la serie Fable — <a href="guide/">cómo se armó la contracorriente</a></p>
+</footer>
+
+<script src="js/contracorriente.js"></script>
+</body>
+</html>
